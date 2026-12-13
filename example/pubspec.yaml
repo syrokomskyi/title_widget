@@ -17,7 +17,7 @@ dependencies:
   flutter:
     sdk: flutter
   title_widget:
-    path: ../../title-widget
+    path: ../../title_widget
 
 dev_dependencies:
   flutter_lints: ^3.0.1
