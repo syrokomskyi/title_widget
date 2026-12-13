@@ -4,24 +4,24 @@
 ![Supported platforms](https://badgen.net/pub/flutter-platform/title_widget?style=for-the-badge)
 ![Supported SDKs](https://badgen.net/pub/dart-platform/title_widget?style=for-the-badge)
 
-![Cover - Title Widget](https://raw.githubusercontent.com/signmotion/title_widget/master/images/cover.webp)
+![Cover - Title Widget](https://raw.githubusercontent.com/syrokomskyi/title_widget/master/images/cover.webp)
 
 [![GitHub License](https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 [![Pub Package](https://img.shields.io/pub/v/title_widget.svg?logo=dart&logoColor=00b9fc&color=blue&style=for-the-badge)](https://pub.dartlang.org/packages/title_widget)
-[![Code Size](https://img.shields.io/github/languages/code-size/signmotion/title_widget?logo=github&logoColor=white&style=for-the-badge)](https://github.com/signmotion/title_widget)
+[![Code Size](https://img.shields.io/github/languages/code-size/syrokomskyi/title_widget?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/title_widget)
 [![Publisher](https://img.shields.io/pub/publisher/title_widget?style=for-the-badge)](https://pub.dev/publishers/syrokomskyi.com)
 
-[![Build Status](https://img.shields.io/github/actions/workflow/status/signmotion/title_widget/flutter-ci.yml?logo=github-actions&logoColor=white&style=for-the-badge)](https://github.com/signmotion/title_widget/actions)
-[![Pull Requests](https://img.shields.io/github/issues-pr/signmotion/title_widget?logo=github&logoColor=white&style=for-the-badge)](https://github.com/signmotion/title_widget/pulls)
-[![Issues](https://img.shields.io/github/issues/signmotion/title_widget?logo=github&logoColor=white&style=for-the-badge)](https://github.com/signmotion/title_widget/issues)
+[![Build Status](https://img.shields.io/github/actions/workflow/status/syrokomskyi/title_widget/flutter-ci.yml?logo=github-actions&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/title_widget/actions)
+[![Pull Requests](https://img.shields.io/github/issues-pr/syrokomskyi/title_widget?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/title_widget/pulls)
+[![Issues](https://img.shields.io/github/issues/syrokomskyi/title_widget?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/title_widget/issues)
 [![Pub Score](https://img.shields.io/pub/points/title_widget?logo=dart&logoColor=00b9fc&style=for-the-badge)](https://pub.dev/packages/title_widget/score)
 
 A widget for visualizing a customizable title with glass effect, gradient, rounded corners or/and free shape.
 Feel free to use it in your awesome project.
 
-[![CodeFactor](https://codefactor.io/repository/github/signmotion/title_widget/badge?style=for-the-badge)](https://codefactor.io/repository/github/signmotion/title_widget)
+[![CodeFactor](https://codefactor.io/repository/github/syrokomskyi/title_widget/badge?style=for-the-badge)](https://codefactor.io/repository/github/syrokomskyi/title_widget)
 
-Share some ❤️ and star repo to support the [Title Widget](https://github.com/signmotion/title_widget).
+Share some ❤️ and star repo to support the [Title Widget](https://github.com/syrokomskyi/title_widget).
 
 _If you write an article about **TitleWidget** or any of [these](https://pub.dev/packages?q=publisher%3Asyrokomskyi.com&sort=updated) packages, let me know and I'll post the URL of the article in the **README**_ 🤝
 
@@ -45,7 +45,7 @@ final title = RectGlassTitle(widget: icon);
 return Stack(children: [background, title]);
 ```
 
-[<img src="https://raw.githubusercontent.com/signmotion/title_widget/master/images/screenshots/1.gif" width="600"/>](https://raw.githubusercontent.com/signmotion/title_widget/master/images/screenshots/1.gif)
+[<img src="https://raw.githubusercontent.com/syrokomskyi/title_widget/master/images/screenshots/1.gif" width="600"/>](https://raw.githubusercontent.com/syrokomskyi/title_widget/master/images/screenshots/1.gif)
 
 ## ✨ What's New
 
@@ -53,7 +53,7 @@ Look at [changelog](https://pub.dev/packages/title_widget/changelog).
 
 ## 👋 Welcome
 
-If you encounter any problems, feel free to [open an issue](https://github.com/signmotion/title_widget/issues). If you feel the package is missing a feature, please [raise a ticket](https://github.com/signmotion/title_widget/issues) on Github and I'll look into it. Requests and suggestions are warmly welcome. Danke!
+If you encounter any problems, feel free to [open an issue](https://github.com/syrokomskyi/title_widget/issues). If you feel the package is missing a feature, please [raise a ticket](https://github.com/syrokomskyi/title_widget/issues) on Github and I'll look into it. Requests and suggestions are warmly welcome. Danke!
 
 Contributions are what make the open-source community such a great place to learn, create, take a new skills, and be inspired.
 
@@ -65,7 +65,7 @@ If this is your first contribution, I'll leave you with some of the best links I
 - [CodeTriangle](https://codetriage.com). Free community tools for contributing to Open Source projects.
 
 The package **TitleWidget** is open-source, stable and well-tested. Development happens on
-[GitHub](https://github.com/signmotion/title_widget). Feel free to report issues
+[GitHub](https://github.com/syrokomskyi/title_widget). Feel free to report issues
 or create a pull-request there.
 
 General questions are best asked on
@@ -94,4 +94,4 @@ Ready [for 🪙](https://webduet.de "The Modern Planet-Scale Site for Your Ambit
 
 Created [with ❤️](https://syrokomskyi.com "Andrii Syrokomskyi")
 
-[![fresher](https://img.shields.io/badge/maintained%20using-fresher-darkgreen.svg?style=for-the-badge)](https://github.com/signmotion/fresher "Keeps Projects Up to Date")
+[![fresher](https://img.shields.io/badge/maintained%20using-fresher-darkgreen.svg?style=for-the-badge)](https://github.com/syrokomskyi/fresher "Keeps Projects Up to Date")
