@@ -4,6 +4,7 @@ All notable changes to the project `TitleWidget` will be documented in this file
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
 ## 0.4.5
+- Deleted the vacuous `expect(true, isTrue)` placeholder test; the package honestly has no test coverage today.
 
 - Provided a link to [webduet.de](https://webduet.de "The Modern Planet-Scale Site for Your Ambitions") into `README`.
 - Enhanced [Fresher's badge](https://github.com/signmotion/fresher).
