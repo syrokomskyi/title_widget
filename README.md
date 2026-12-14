@@ -1,97 +1,143 @@
-# Title Widget
+[warpgogol®](https://warpgogol.com) · open engineering
 
-![SDK version](https://badgen.net/pub/sdk-version/title_widget?style=for-the-badge)
-![Supported platforms](https://badgen.net/pub/flutter-platform/title_widget?style=for-the-badge)
-![Supported SDKs](https://badgen.net/pub/dart-platform/title_widget?style=for-the-badge)
+A Flutter widget for frosted-glass titles: text or any widget, blurred and tinted over a backdrop, clipped to rounded rectangles or free shapes, with gradient support — built as composable clipper and effect layers.
+The glass effect reads what is behind the widget — it must be stacked over a backdrop, or there is nothing to frost.
 
-![Cover - Title Widget](https://raw.githubusercontent.com/syrokomskyi/title_widget/master/images/cover.webp)
+[![Pub version](https://img.shields.io/pub/v/title_widget.svg)](https://pub.dev/packages/title_widget)
+[![CI](https://github.com/syrokomskyi/title_widget/actions/workflows/flutter-ci.yml/badge.svg)](https://github.com/syrokomskyi/title_widget/actions/workflows/flutter-ci.yml)
+[![Pub points](https://img.shields.io/pub/points/title_widget)](https://pub.dev/packages/title_widget/score)
 
-[![GitHub License](https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
-[![Pub Package](https://img.shields.io/pub/v/title_widget.svg?logo=dart&logoColor=00b9fc&color=blue&style=for-the-badge)](https://pub.dartlang.org/packages/title_widget)
-[![Code Size](https://img.shields.io/github/languages/code-size/syrokomskyi/title_widget?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/title_widget)
-[![Publisher](https://img.shields.io/pub/publisher/title_widget?style=for-the-badge)](https://pub.dev/publishers/syrokomskyi.com)
+[pub.dev](https://pub.dev/packages/title_widget) | [API reference](https://pub.dev/documentation/title_widget/latest/) | [Repository](https://github.com/syrokomskyi/title_widget) | [License](https://github.com/syrokomskyi/title_widget/blob/master/LICENSE)
 
-[![Build Status](https://img.shields.io/github/actions/workflow/status/syrokomskyi/title_widget/flutter-ci.yml?logo=github-actions&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/title_widget/actions)
-[![Pull Requests](https://img.shields.io/github/issues-pr/syrokomskyi/title_widget?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/title_widget/pulls)
-[![Issues](https://img.shields.io/github/issues/syrokomskyi/title_widget?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/title_widget/issues)
-[![Pub Score](https://img.shields.io/pub/points/title_widget?logo=dart&logoColor=00b9fc&style=for-the-badge)](https://pub.dev/packages/title_widget/score)
+## Quick start
 
-A widget for visualizing a customizable title with glass effect, gradient, rounded corners or/and free shape.
-Feel free to use it in your awesome project.
+### AI-agent-assisted use
 
-[![CodeFactor](https://codefactor.io/repository/github/syrokomskyi/title_widget/badge?style=for-the-badge)](https://codefactor.io/repository/github/syrokomskyi/title_widget)
+Copy one of these prompts into your coding agent. Each prompt is a single line in the source; the page wraps it visually, and copying still yields the complete prompt.
 
-Share some ❤️ and star repo to support the [Title Widget](https://github.com/syrokomskyi/title_widget).
+**Integrate the package into your project:**
 
-_If you write an article about **TitleWidget** or any of [these](https://pub.dev/packages?q=publisher%3Asyrokomskyi.com&sort=updated) packages, let me know and I'll post the URL of the article in the **README**_ 🤝
+> Add the Flutter package `title_widget` to this project. Use `package:title_widget/title_widget.dart` and the package's title widgets instead of handwritten BackdropFilter composition. Create a minimal working example and make any required `pubspec.yaml` changes.
 
-## 🚀 Usage
+**Add a frosted-glass title over a cover image:**
 
-### With Text (String)
+> Add a frosted-glass title over a full-screen cover image with `title_widget` in a Flutter application: stack a `RectGlassTitle` over the image, tune the blur through `GlassEffectOptions`, use white text, and make any required project changes.
+
+### Deterministic setup
+
+Install the package:
+
+```sh
+flutter pub add title_widget
+```
+
+Import it:
 
 ```dart
-final background = Image.asset('image.webp');
-const title = RectGlassTitle(text: 'Forgotten Dreams');
+import 'package:title_widget/title_widget.dart';
+```
+
+```dart
+Stack(children: [
+  Image.asset('assets/cover.webp'),
+  const RectGlassTitle(
+    text: 'Forgotten Dreams',
+    effectOptions: GlassEffectOptions(blur: (12, 2)),
+    textColor: Colors.white,
+  ),
+]);
+```
+
+## Capability map
+
+| Member | Kind | Description |
+| --- | --- | --- |
+| `RectGlassTitle` | widget | Ready-made title: glass effect inside a rounded-rectangle clip. |
+| `GlassTitle` | widget | Glass title without a clipping shape — clip it yourself. |
+| `Title` | abstract class | The composable base: clipper plus effect, both replaceable. |
+| `text` / `widget` | parameters | The title content — a string or any widget, such as an icon. |
+| `GlassEffectOptions` | class | Blur strength as an `(x, y)` record. |
+| `RectClipperOptions` | class | Corner radius and gradient of the rectangular clip. |
+| `RectClipperView` | widget | The clip shape applied to any child — usable standalone. |
+| `Clipper` / `Effect` | abstract classes | Contracts for custom shapes and custom visual effects. |
+
+## Usage
+
+The examples assume the import:
+
+```dart
+import 'package:title_widget/title_widget.dart';
+```
+
+![Glass titles over a backdrop — text and icon variants](https://raw.githubusercontent.com/syrokomskyi/title_widget/master/images/screenshots/1.gif)
+
+The animation above is the example application: a cover image frosted through two titles, one carrying text and one carrying an icon.
+
+### Text titles
+
+```dart
+final background = Image.asset('assets/images/1.webp');
+const title = RectGlassTitle(
+  text: 'Forgotten Dreams',
+  effectOptions: GlassEffectOptions(blur: (12, 2)),
+  textColor: Colors.white,
+);
 
 return Stack(children: [background, title]);
 ```
 
-### With Widget (Icon)
+### Widget titles
+
+Any widget frosts the same way — icons included:
 
 ```dart
-const icon = Icon(Icons.hiking, color: Colors.white);
-final title = RectGlassTitle(widget: icon);
+const title = RectGlassTitle(
+  widget: Icon(Icons.hiking, color: Colors.white),
+  effectOptions: GlassEffectOptions(blur: (12, 2)),
+);
 
 return Stack(children: [background, title]);
 ```
 
-[<img src="https://raw.githubusercontent.com/syrokomskyi/title_widget/master/images/screenshots/1.gif" width="600"/>](https://raw.githubusercontent.com/syrokomskyi/title_widget/master/images/screenshots/1.gif)
+### Tuning blur and shape
 
-## ✨ What's New
+Blur is an `(x, y)` record — horizontal and vertical strengths tuned separately, `(2, 2)` by default. Corner radius and gradient live in `RectClipperOptions`; a title with neither clipper nor effect customization is `GlassTitle`, ready for shapes you define yourself through the `Clipper` and `Effect` contracts.
 
-Look at [changelog](https://pub.dev/packages/title_widget/changelog).
+Use the capability map for the complete API surface. Generated API documentation gives member-level signatures.
 
-## 👋 Welcome
+## Platform notes and limitations
 
-If you encounter any problems, feel free to [open an issue](https://github.com/syrokomskyi/title_widget/issues). If you feel the package is missing a feature, please [raise a ticket](https://github.com/syrokomskyi/title_widget/issues) on Github and I'll look into it. Requests and suggestions are warmly welcome. Danke!
+This is a Flutter widget package; the frosted effect builds on `dart:ui` image filters through the `glass` package. It targets Flutter applications and does not apply to pure Dart programs.
 
-Contributions are what make the open-source community such a great place to learn, create, take a new skills, and be inspired.
+Backdrop blur is a GPU-screen-space effect: several large blurred titles in one scene cost real frame time, especially on low-end devices. Prefer one title per viewport region and modest blur radii.
 
-If this is your first contribution, I'll leave you with some of the best links I've found: they will help you get started or/and become even more efficient.
+The widget is content-agnostic — text sizing, scaling, and localization stay with the surrounding application, exactly as with a plain `Text` widget.
 
-- [Guide to Making a First Contribution](https://github.com/firstcontributions/first-contributions). You will find the guide in your native language.
-- [How to Contribute to Open Source](https://opensource.guide/how-to-contribute). Longread for deep diving for first-timers and for veterans.
-- [Summer Guide from Google](https://youtu.be/qGTQ7dEZXZc).
-- [CodeTriangle](https://codetriage.com). Free community tools for contributing to Open Source projects.
+## Verification
 
-The package **TitleWidget** is open-source, stable and well-tested. Development happens on
-[GitHub](https://github.com/syrokomskyi/title_widget). Feel free to report issues
-or create a pull-request there.
+CI runs on Flutter stable across Ubuntu, macOS, and Windows. The workflow checks formatting, runs static analysis, and executes unit tests. When the package ships agent skills under `skills/`, the workflow also validates them with `skills_lint`.
 
-General questions are best asked on
-[StackOverflow](https://stackoverflow.com/questions/tagged/title_widget).
+See [Flutter CI](https://github.com/syrokomskyi/title_widget/actions/workflows/flutter-ci.yml) and the [test suite](https://github.com/syrokomskyi/title_widget/tree/master/test).
 
-And here is a curated list of how you can help:
+## Contributing
 
-- Documenting the undocumented. Whenever you come across a class, property, or method within our codebase that you're familiar with and notice it lacks documentation, kindly spare a couple of minutes to jot down some helpful notes for your fellow developers.
-- Refining the code. While I'm aware it's primarily my responsibility to refactor the code, I wholeheartedly welcome any contributions you're willing to make in this area. Your insights and improvements are appreciated!
-- Constructive code reviews. Should you discover a more efficient approach to achieve something, I'm all ears. Your suggestions for enhancement are invaluable.
-- Sharing your examples. If you've experimented with our use cases or have crafted some examples of your own, feel free to add them to the `example` directory. Your practical insights can enrich our resource pool.
-- Fix typos/grammar mistakes.
-- Report bugs and scenarios that are difficult to implement.
-- Implement new features by making a pull-request.
+Read [CONTRIBUTING.md](https://github.com/syrokomskyi/title_widget/blob/master/CONTRIBUTING.md) before opening a pull request. Use [GitHub issues](https://github.com/syrokomskyi/title_widget/issues) for bug reports and feature proposals.
 
-## ✅ TODO (perhaps)
+## Acknowledgements
 
-Once you start using the **TitleWidget**, it will become easy to choose the functionality to contribute. But if you already get everything you need from this package but have some free time, let me write here what I have planned:
+No additional acknowledgements are recorded for this package.
 
-- How to construct own `Clipper`s and `Effect`s.
-- Add an option for fully customizable gradient.
+## License and attribution
 
-It's just a habit of mine: writing down ideas that come to mind while working on a project. I confess that I rarely return to these notes. But now, hopefully, even if you don't have an idea yet, the above notes will help you choose the suitable "feature" and become a contributor to the open-source community.
+This package is distributed under the [MIT License](https://github.com/syrokomskyi/title_widget/blob/master/LICENSE).
 
-Ready [for 🪙](https://webduet.de "The Modern Planet-Scale Site for Your Ambitions")
-
-Created [with ❤️](https://syrokomskyi.com "Andrii Syrokomskyi")
+Originally created by Andrii Syrokomskyi.
+Maintained by Warpgogol as part of Warpgogol Open Engineering.
 
 [![fresher](https://img.shields.io/badge/maintained%20using-fresher-darkgreen.svg?style=for-the-badge)](https://github.com/syrokomskyi/fresher "Keeps Projects Up to Date")
+
+**Small tools. Serious engineering.**
+
+Read the source. Run the tests. Decide for yourself.
+
+[warpgogol®](https://warpgogol.com) · open engineering

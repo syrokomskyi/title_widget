@@ -1,8 +1,7 @@
 name: title_widget
 description: >-
-  A widget for visualizing a customizable title with glass effect, gradient,
-  rounded corners or/and free shape.
-repository: https://github.com/signmotion/title_widget
+  A Flutter widget for frosted-glass titles: text or any widget, blurred over a backdrop, clipped to rounded rectangles or free shapes, with gradient support.
+repository: https://github.com/syrokomskyi/title_widget
 topics:
   - title
   - glass
