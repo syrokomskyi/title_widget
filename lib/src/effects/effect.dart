@@ -1,7 +1,8 @@
 part of '../../title_widget.dart';
 
 typedef EffectBuilder<E extends Effect, O extends EffectOptions> = E Function(
-    O options);
+  O options,
+);
 
 /// Base class for own effect.
 abstract class Effect<O extends EffectOptions> {

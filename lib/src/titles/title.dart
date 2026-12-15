@@ -2,12 +2,14 @@ part of '../../title_widget.dart';
 
 /// Base class for title.
 abstract class Title<
-    C extends Clipper,
-    CO extends ClipperOptions,
-    CB extends ClipperBuilder<C, CO>,
-    E extends Effect,
-    EO extends EffectOptions,
-    EB extends EffectBuilder<E, EO>> extends StatelessWidget {
+  C extends Clipper,
+  CO extends ClipperOptions,
+  CB extends ClipperBuilder<C, CO>,
+  E extends Effect,
+  EO extends EffectOptions,
+  EB extends EffectBuilder<E, EO>
+>
+    extends StatelessWidget {
   /// Should be defined either [text] or [widget].
   const Title({
     super.key,
@@ -23,20 +25,16 @@ abstract class Title<
     this.effectOptions,
     this.textStyle,
     this.textColor,
-  })  : assert(text != null || widget != null,
-            'Expected either `text` or `widget`.'),
-        assert(
-            (text != null && widget == null) ||
-                (text == null && widget != null),
-            'Should be either `text` or `widget`.'),
-        assert(
-            (text != null || widget != null) ||
-                (text == null &&
-                    textScaler == null &&
-                    textStyle == null &&
-                    textColor == null),
-            'When `text` is not defined then `textScaler`, `textStyle`'
-            ' and `textColor` have no effect.');
+  }) : assert(
+         (text == null) != (widget == null),
+         'Expected exactly one of `text` or `widget`.',
+       ),
+       assert(
+         text != null ||
+             (textScaler == null && textStyle == null && textColor == null),
+         'When `text` is not defined then `textScaler`, `textStyle`'
+         ' and `textColor` have no effect.',
+       );
 
   final String? text;
   final Widget? widget;
@@ -77,19 +75,25 @@ abstract class Title<
   Widget _effectTransformer(Widget coreWidget, Title title) =>
       effect.make(coreWidget, title);
 
-  Widget coreBuild(BuildContext context) => Padding(
-        padding: padding,
-        child: widget ?? childText(context),
-      );
+  Widget coreBuild(BuildContext context) {
+    final content = Padding(
+      padding: padding,
+      child: widget ?? childText(context),
+    );
+
+    final sizedWidth = width?.toDouble();
+    final sizedHeight = height?.toDouble();
+    if (sizedWidth == null && sizedHeight == null) return content;
+
+    return SizedBox(width: sizedWidth, height: sizedHeight, child: content);
+  }
 
   Text childText(BuildContext context) => Text(
-        text!,
-        textScaler: textScaler,
-        textAlign: TextAlign.center,
-        style: textStyle?.copyWith(color: textColor) ??
-            Theme.of(context)
-                .textTheme
-                .headlineLarge
-                ?.copyWith(color: textColor),
-      );
+    text!,
+    textScaler: textScaler,
+    textAlign: TextAlign.center,
+    style:
+        textStyle?.copyWith(color: textColor) ??
+        Theme.of(context).textTheme.headlineLarge?.copyWith(color: textColor),
+  );
 }

@@ -3,8 +3,13 @@ part of '../../title_widget.dart';
 extension ColorExt on ui.Color {
   /// Make the color brighter.
   ui.Color brighten([int percent = 12]) {
-    assert(1 <= percent && percent <= 100,
-        'Percentage must be between 1 and 100.');
+    if (percent < 1 || percent > 100) {
+      throw ArgumentError.value(
+        percent,
+        'percent',
+        'Percentage must be between 1 and 100.',
+      );
+    }
 
     final p = percent / 100;
 

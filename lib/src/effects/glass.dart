@@ -8,11 +8,11 @@ class GlassEffect extends Effect<GlassEffectOptions> {
 
   @override
   Widget make(Widget w, Title title) => w.asGlass(
-        blurX: o.blur.$1.toDouble(),
-        blurY: o.blur.$2.toDouble(),
-        tintColor: o.tintColor,
-        frosted: o.frosted,
-      );
+    blurX: o.blur.$1.toDouble(),
+    blurY: o.blur.$2.toDouble(),
+    tintColor: o.tintColor,
+    frosted: o.frosted,
+  );
 }
 
 class GlassEffectOptions extends EffectOptions {

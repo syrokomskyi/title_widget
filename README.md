@@ -83,8 +83,11 @@ The color backdrop is enough to demonstrate the frost effect; no image asset is 
 | `Title` | abstract class | The composable base: clipper plus effect, both replaceable. |
 | `text` / `widget` | parameters | The title content — a string or any widget, such as an icon. |
 | `GlassEffectOptions` | class | Blur strength as an `(x, y)` record. |
-| `RectClipperOptions` | class | Corner radius and gradient of the rectangular clip. |
+| `RectClipperOptions` | class | Corner radius, gradient, opacity, and inversion of the rectangular clip. |
 | `RectClipperView` | widget | The clip shape applied to any child — usable standalone. |
+| `width` / `height` | parameters | Optional exact logical size of the composed title content. |
+| `radius` / `borderRadius` | parameters | Scale the default artistic corners or replace them with an explicit shape. |
+| `opacity` / `inverse` | parameters | Control the gradient alpha and mirror the rectangular composition. |
 | `Clipper` / `Effect` | abstract classes | Contracts for custom shapes and custom visual effects. |
 
 ## Usage
@@ -127,9 +130,11 @@ return Stack(children: [background, title]);
 
 ### Tuning blur and shape
 
-Blur is an `(x, y)` record — horizontal and vertical strengths tuned separately, `(2, 2)` by default. Corner radius and gradient live in `RectClipperOptions`; a title with neither clipper nor effect customization is `GlassTitle`, ready for shapes you define yourself through the `Clipper` and `Effect` contracts.
+Blur is an `(x, y)` record — horizontal and vertical strengths tuned separately, `(2, 2)` by default. Corner shape, gradient, opacity, and inversion live in `RectClipperOptions`; a title with neither clipper nor effect customization is `GlassTitle`, ready for shapes you define yourself through the `Clipper` and `Effect` contracts.
 
-Use the capability map for the complete API surface. Generated API documentation gives member-level signatures.
+`RectClipperOptions(radius: 18)` scales the default artistic corners, while an explicit `borderRadius` replaces that shape. `opacity` scales the clip gradient alpha and `0` disables the gradient. `inverse` mirrors the rectangular composition and reverses the gradient order. `width` and `height` on a title apply an exact logical size to the composed content before the effect and clip are applied.
+
+Use the capability map for the main API surface. Generated API documentation gives member-level signatures.
 
 ## Contracts and limitations
 

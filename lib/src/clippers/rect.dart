@@ -36,12 +36,27 @@ class RectClipperOptions extends ClipperOptions {
 
   final BorderRadius borderRadius;
 
+  BorderRadius get effectiveBorderRadius => borderRadius == defaultBorderRadius
+      ? _scaledDefaultBorderRadius(radius)
+      : borderRadius;
+
+  static BorderRadius _scaledDefaultBorderRadius(num radius) {
+    final r = radius.toDouble();
+
+    return BorderRadius.only(
+      topLeft: Radius.elliptical(r * 2, r * 3),
+      topRight: Radius.circular(r * 2),
+      bottomRight: Radius.circular(r * 3),
+      bottomLeft: Radius.elliptical(r * 3, r * 5),
+    );
+  }
+
   BorderRadius get invertedBorderRadius => BorderRadius.only(
-        topLeft: defaultBorderRadius.topRight,
-        topRight: defaultBorderRadius.topLeft,
-        bottomRight: defaultBorderRadius.bottomLeft,
-        bottomLeft: defaultBorderRadius.bottomRight,
-      );
+    topLeft: effectiveBorderRadius.topRight,
+    topRight: effectiveBorderRadius.topLeft,
+    bottomRight: effectiveBorderRadius.bottomLeft,
+    bottomLeft: effectiveBorderRadius.bottomRight,
+  );
 }
 
 class RectClipperView extends ClipperView<RectClipperOptions> {
@@ -61,9 +76,9 @@ class ClipRectViewState extends ClipperViewState {
 
   @override
   Widget get clipped => ClipRRect(
-        borderRadius: widget.o.inverse
-            ? widget.o.invertedBorderRadius
-            : widget.o.borderRadius,
-        child: childForClip,
-      );
+    borderRadius: widget.o.inverse
+        ? widget.o.invertedBorderRadius
+        : widget.o.effectiveBorderRadius,
+    child: childForClip,
+  );
 }

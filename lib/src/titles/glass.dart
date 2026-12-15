@@ -1,13 +1,16 @@
 part of '../../title_widget.dart';
 
 /// The title configuring with glass effect.
-class GlassTitle extends Title<
-    Clipper,
-    ClipperOptions,
-    ClipperBuilder<Clipper, ClipperOptions>,
-    GlassEffect,
-    GlassEffectOptions,
-    GlassEffectBuilder> {
+class GlassTitle
+    extends
+        Title<
+          Clipper,
+          ClipperOptions,
+          ClipperBuilder<Clipper, ClipperOptions>,
+          GlassEffect,
+          GlassEffectOptions,
+          GlassEffectBuilder
+        > {
   const GlassTitle({
     super.key,
     super.text,

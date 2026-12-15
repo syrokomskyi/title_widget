@@ -3,6 +3,14 @@
 All notable changes to the project `TitleWidget` will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## Unreleased
+
+- Restored the advertised clip gradient: positive opacity now paints it, zero disables it, and fractional values scale gradient alpha.
+- Made `radius` scale the default artistic rectangular shape, preserved custom shapes in inverse mode, and implemented `width`/`height` sizing on titles.
+- Recomputed derived gradient colors when options or themes change instead of keeping stale state.
+- Made invalid `brighten` percentages throw `ArgumentError` outside debug mode and corrected text-only parameter validation for widget titles.
+- Pinned `material_ui`, aligned Dart/Flutter environment metadata, made the example path relocation-safe, and added deterministic widget-contract coverage.
+
 ## 0.4.5
 - Deleted the vacuous `expect(true, isTrue)` placeholder test; the package honestly has no test coverage today.
 

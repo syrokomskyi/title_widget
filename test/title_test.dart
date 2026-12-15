@@ -29,9 +29,14 @@ void main() {
       expect((maxed.b * 255).round(), 255);
     });
 
-    test('0 percent would be identity but is rejected by assert', () {
+    test('0 percent is rejected as a deliberate argument error', () {
       const base = ui.Color(0xFF404040);
-      expect(() => base.brighten(0), throwsA(isA<AssertionError>()));
+      expect(() => base.brighten(0), throwsA(isA<ArgumentError>()));
+    });
+
+    test('101 percent is rejected as a deliberate argument error', () {
+      const base = ui.Color(0xFF404040);
+      expect(() => base.brighten(101), throwsA(isA<ArgumentError>()));
     });
 
     test('white stays white', () {
