@@ -126,7 +126,7 @@ packages:
       path: ".."
       relative: true
     source: path
-    version: "0.4.5"
+    version: "1.0.0"
   vector_math:
     dependency: transitive
     description:
